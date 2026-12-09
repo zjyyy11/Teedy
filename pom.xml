@@ -127,9 +127,22 @@
           <encoding>UTF-8</encoding>
           <docencoding>UTF-8</docencoding>
           <charset>UTF-8</charset>
-          <!-- 项目源码没有为每个方法写全 Javadoc，关闭 doclint 严格检查，避免构建被文档规范中断 -->
-          <doclint>none</doclint>
+          <!-- 只做语法级检查：注释里的 HTML 必须合法；暂不要求每个方法都补全 @param/@return -->
+          <doclint>all,-missing</doclint>
           <locale>zh_CN</locale>
+          <!-- docs-web 的 Javadoc 里混用了 apiDoc 的标签，注册为自定义块标签，避免被当成未知标签报错 -->
+          <tags>
+            <tag><name>api</name><placement>a</placement><head>API</head></tag>
+            <tag><name>apiName</name><placement>a</placement><head>API Name</head></tag>
+            <tag><name>apiGroup</name><placement>a</placement><head>API Group</head></tag>
+            <tag><name>apiVersion</name><placement>a</placement><head>API Version</head></tag>
+            <tag><name>apiPermission</name><placement>a</placement><head>API Permission</head></tag>
+            <tag><name>apiParam</name><placement>a</placement><head>API Param</head></tag>
+            <tag><name>apiSuccess</name><placement>a</placement><head>API Success</head></tag>
+            <tag><name>apiError</name><placement>a</placement><head>API Error</head></tag>
+            <tag><name>apiDescription</name><placement>a</placement><head>API Description</head></tag>
+            <tag><name>apiDefine</name><placement>a</placement><head>API Define</head></tag>
+          </tags>
           <failOnError>false</failOnError>
           <quiet>true</quiet>
           <doctitle>Teedy ${project.artifactId} ${project.version} API</doctitle>
