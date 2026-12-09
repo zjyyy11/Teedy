@@ -61,6 +61,7 @@
     <org.apache.maven.plugins.maven-war-plugin.version>3.3.2</org.apache.maven.plugins.maven-war-plugin.version>
     <org.apache.maven.plugins.maven-surefire-plugin.version>3.0.0</org.apache.maven.plugins.maven-surefire-plugin.version>
     <org.eclipse.jetty.jetty-maven-plugin.version>11.0.20</org.eclipse.jetty.jetty-maven-plugin.version>
+    <org.apache.maven.plugins.maven-javadoc-plugin.version>3.6.3</org.apache.maven.plugins.maven-javadoc-plugin.version>
   </properties>
 
   <scm>
@@ -115,6 +116,35 @@
         <groupId>org.eclipse.jetty</groupId>
         <artifactId>jetty-maven-plugin</artifactId>
         <version>${org.eclipse.jetty.jetty-maven-plugin.version}</version>
+      </plugin>
+
+      <!-- 构建时同步生成 API 文档：mvn package 即可产出 target/site/apidocs 与 javadoc jar -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>${org.apache.maven.plugins.maven-javadoc-plugin.version}</version>
+        <configuration>
+          <encoding>UTF-8</encoding>
+          <docencoding>UTF-8</docencoding>
+          <charset>UTF-8</charset>
+          <!-- 项目源码没有为每个方法写全 Javadoc，关闭 doclint 严格检查，避免构建被文档规范中断 -->
+          <doclint>none</doclint>
+          <locale>zh_CN</locale>
+          <failOnError>false</failOnError>
+          <quiet>true</quiet>
+          <doctitle>Teedy ${project.artifactId} ${project.version} API</doctitle>
+          <windowtitle>Teedy ${project.artifactId} ${project.version} API</windowtitle>
+        </configuration>
+        <executions>
+          <execution>
+            <id>generate-javadoc-on-build</id>
+            <phase>package</phase>
+            <goals>
+              <goal>javadoc</goal>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
