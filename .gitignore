@@ -19,3 +19,8 @@ docs/*
 
 #macos
 .DS_Store
+
+# 运行期数据与本地构建日志
+/data
+/target
+*.log

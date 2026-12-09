@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # 追踪 Maven 依赖更新（三个模块的 pom.xml 都受此配置覆盖）
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    target-branch: "master"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    labels:
+      - "dependencies"
