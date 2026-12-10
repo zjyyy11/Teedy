@@ -26,7 +26,8 @@ jobs:
         run: mvn -B -Dmaven.test.failure.ignore=true "-Dtest=!TestFileResource,!*IT" clean package
 
       - name: PMD 静态检查
-        run: mvn -B pmd:pmd
+        # 单独跑 pmd:pmd 需要 reactor 内的快照依赖已安装，先 install 再出 PMD 报告
+        run: mvn -B -DskipTests install pmd:pmd
 
       - name: 生成测试报告与 JavaDoc
         run: |
@@ -62,3 +63,5 @@ jobs:
           name: Surefire 测试结果
           path: '**/target/surefire-reports/*.xml'
           reporter: java-junit
+          # 测试失败只做展示，不把整个流水线判红（与 Jenkinsfile 的 UNSTABLE 语义对齐）
+          fail-on-error: false
