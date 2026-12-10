@@ -1,0 +1,64 @@
+name: Teedy CI
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: 构建与测试
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: corretto
+          java-version: '21'
+          cache: maven
+
+      - name: Maven 构建与单元测试
+        # 与 Jenkinsfile 保持一致：排除依赖 tesseract/ffmpeg 的 TestFileResource 与需要起站点的 *IT
+        run: mvn -B -Dmaven.test.failure.ignore=true "-Dtest=!TestFileResource,!*IT" clean package
+
+      - name: PMD 静态检查
+        run: mvn -B pmd:pmd
+
+      - name: 生成测试报告与 JavaDoc
+        run: |
+          mvn -B surefire-report:report -DskipTests
+          mvn -B javadoc:javadoc -Dmaven.javadoc.failOnError=false
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: teedy-artifacts
+          path: |
+            **/target/*.jar
+            **/target/*.war
+          if-no-files-found: warn
+
+      - name: 上传测试与质量报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: teedy-reports
+          path: |
+            **/target/surefire-reports/
+            **/target/site/jacoco/
+            **/target/reports/
+            **/target/site/apidocs/
+            **/target/site/pmd.html
+          if-no-files-found: warn
+
+      - name: 发布测试结果
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Surefire 测试结果
+          path: '**/target/surefire-reports/*.xml'
+          reporter: java-junit
