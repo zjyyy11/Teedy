@@ -97,6 +97,24 @@
       <artifactId>junit</artifactId>
       <scope>test</scope>
     </dependency>
+
+    <!-- 本模块测试是 JUnit 4 写的，而 jersey-test-bundle 会带进 JUnit 5（jupiter）引擎，
+         surefire 检测到 JUnit Platform 后就改用 JUnitPlatformProvider，此时若缺少 Vintage 引擎，
+         JUnit 4 用例会被静默跳过（Tests run: 0 却 BUILD SUCCESS）。显式补上 5.9.1 与平台版本对齐。 -->
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <version>5.9.1</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- 实验七 UI 测试：Selenium 4 自带 Selenium Manager，会按本机 Chrome 版本自动匹配驱动 -->
+    <dependency>
+      <groupId>org.seleniumhq.selenium</groupId>
+      <artifactId>selenium-java</artifactId>
+      <version>4.39.0</version>
+      <scope>test</scope>
+    </dependency>
     
     <dependency>
       <groupId>org.glassfish.jersey.test-framework.providers</groupId>
