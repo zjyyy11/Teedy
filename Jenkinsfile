@@ -67,23 +67,22 @@ pipeline {
         }
 
         // ---- 实验九：Docker 三个阶段 ----
-        // Jenkins 跑在 Windows 上，容器运行时在 WSL2 的 Ubuntu22 里，三个 bat 负责跨过这层边界。
+        // Jenkins 跑在 Windows 上，容器运行时在 WSL2 的 Ubuntu22 里，三个 ps1 负责跨过这层边界。
         stage('Docker 构建镜像') {
             steps {
-                bat 'ci\\docker-build.bat'
+                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-build.ps1'
             }
         }
 
         stage('Docker 运行容器') {
             steps {
-                bat 'ci\\docker-run.bat'
+                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-run.ps1'
             }
         }
 
         stage('Docker 镜像发布') {
             steps {
-                bat 'ci\\docker-save.bat'
-                archiveArtifacts artifacts: 'target/teedy-1.12.tar', allowEmptyArchive: true
+                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-save.ps1'
             }
         }
     }
