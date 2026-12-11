@@ -65,6 +65,27 @@ pipeline {
                 archiveArtifacts artifacts: '**/target/site/jacoco/**, **/target/reports/**, **/target/site/apidocs/**, **/target/site/pmd.html', allowEmptyArchive: true
             }
         }
+
+        // ---- 实验九：Docker 三个阶段 ----
+        // Jenkins 跑在 Windows 上，容器运行时在 WSL2 的 Ubuntu22 里，三个 bat 负责跨过这层边界。
+        stage('Docker 构建镜像') {
+            steps {
+                bat 'ci\\docker-build.bat'
+            }
+        }
+
+        stage('Docker 运行容器') {
+            steps {
+                bat 'ci\\docker-run.bat'
+            }
+        }
+
+        stage('Docker 镜像发布') {
+            steps {
+                bat 'ci\\docker-save.bat'
+                archiveArtifacts artifacts: 'target/teedy-1.12.tar', allowEmptyArchive: true
+            }
+        }
     }
 
     post {
