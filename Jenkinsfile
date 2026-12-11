@@ -67,22 +67,23 @@ pipeline {
         }
 
         // ---- 实验九：Docker 三个阶段 ----
-        // Jenkins 跑在 Windows 上，容器运行时在 WSL2 的 Ubuntu22 里，三个 ps1 负责跨过这层边界。
+        // Jenkins 跑在 Windows 上，容器运行时在 WSL2 的 Ubuntu22 里；
+        // 用 wsl --cd 把当前工作区作为 Linux 侧工作目录，再执行 ci/lab9.sh。
         stage('Docker 构建镜像') {
             steps {
-                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-build.ps1'
+                bat '"C:\\Program Files\\WSL\\wsl.exe" -d Ubuntu22 -u root --cd "%WORKSPACE%" -- bash ci/lab9.sh build'
             }
         }
 
         stage('Docker 运行容器') {
             steps {
-                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-run.ps1'
+                bat '"C:\\Program Files\\WSL\\wsl.exe" -d Ubuntu22 -u root --cd "%WORKSPACE%" -- bash ci/lab9.sh run'
             }
         }
 
         stage('Docker 镜像发布') {
             steps {
-                bat '"%WINDIR%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File ci\\docker-save.ps1'
+                bat '"C:\\Program Files\\WSL\\wsl.exe" -d Ubuntu22 -u root --cd "%WORKSPACE%" -- bash ci/lab9.sh save'
             }
         }
     }
