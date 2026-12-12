@@ -86,6 +86,14 @@ pipeline {
                 bat '"C:\\Program Files\\WSL\\wsl.exe" -d Ubuntu22 -u root --cd "%WORKSPACE%" -- bash ci/lab9.sh save'
             }
         }
+
+        // ---- 实验十：Kubernetes 运维 ----
+        // 复用上一步构建出的 teedy:1.12 镜像，apply 清单 → 等滚动 → 探活 → 滚动更新 → 扩缩容
+        stage('Kubernetes 部署') {
+            steps {
+                bat '"C:\\Program Files\\WSL\\wsl.exe" -d Ubuntu22 -u root --cd "%WORKSPACE%" -- bash ci/lab10.sh all'
+            }
+        }
     }
 
     post {

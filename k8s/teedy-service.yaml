@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: teedy-svc
+  labels:
+    app: teedy
+    lab: "10"
+spec:
+  type: NodePort
+  selector:
+    app: teedy
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      nodePort: 31373
